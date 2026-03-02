@@ -1,0 +1,23 @@
+# Decent Notes Webapp Docker Compose
+#
+# Usage:
+#   cp .env.example .env
+#   # Edit .env and set DN_SERVER to your server's URL
+#   docker compose up -d
+#
+# The webapp will be available at http://localhost:5173
+
+services:
+  webapp:
+    build: .
+    container_name: decent-notes-webapp
+    ports:
+      - "5173:80"
+    environment:
+      - DN_SERVER=${DN_SERVER:-http://localhost:5050}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

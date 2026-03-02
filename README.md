@@ -1,63 +1,32 @@
-# Decent Notes Web App
+# Decent Notes Webapp
 
-React 19 + TypeScript frontend with Pip-Boy/Fallout retro theme.
+Serves the React web UI. Requires an external server to connect to.
 
-## Quick Start
-
-```bash
-cd decent-notes-webapp
-pnpm install
-pnpm run dev
-```
-
-Opens at `http://localhost:5173`
-
-**Note:** Requires the server running on `http://localhost:5050`
-
-## Tech Stack
-
-| Package | Version |
-|---------|---------|
-| React | 19 |
-| TypeScript | 5.x |
-| Vite | 6.x |
-| TanStack Router | 1.x |
-| Tailwind CSS | 4.x |
-| Fuse.js | 7.x |
-
-## Commands
+## Build
 
 ```bash
-pnpm install          # install dependencies
-pnpm run dev          # start dev server (port 5173)
-pnpm run build        # production build
-pnpm run preview      # preview production build
+docker build -t decent-notes-webapp .
 ```
 
-## Configuration
+## Run
 
-The dev server proxies `/api/*` → `http://localhost:5050` (strips `/api` prefix).
-
-To change the server URL, edit `vite.config.ts`.
-
-## Features
-
-- **Keyboard navigation** — Arrow keys, Enter, Escape, Tab
-- **Command palette** — Press `/` to open
-- **CRT effects** — Customizable scanlines and glow
-- **Sound effects** — Fallout-style typing sounds (toggleable)
-- **Custom themes** — 3-color system (background, accent, sub-accent)
-- **Dark/Light mode** — Toggle in settings
-
-## Project Structure
-
+```bash
+docker run -d -p 5173:80 --env DN_SERVER=http://server:5050 decent-notes-webapp
 ```
-src/
-├── pages/              # Page components
-├── routes/             # TanStack file-based routing
-├── components/        # Reusable UI components
-├── context/            # React contexts (settings, keyboard, etc.)
-├── hooks/             # Custom hooks
-├── api/               # HTTP client
-└── types.ts           # TypeScript types
+
+Or use the included docker-compose:
+
+```bash
+# Edit .env first to set DN_SERVER
+docker compose up -d
 ```
+
+## Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `DN_SERVER` | `http://localhost:5050` | Server API URL |
+
+## Ports
+
+- `80` - Web UI (mapped to host port 5173 by default)
