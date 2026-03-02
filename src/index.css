@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-dn-bg: #0b0e07;
+  --color-dn-panel: #0f1a0a;
+  --color-dn-accent: #39ff14;
+  --color-dn-accent-dim: #2ab80e;
+  --color-dn-border: #0a3d00;
+  --color-dn-amber: #ff9f1c;
+  --font-family-mono: 'Share Tech Mono', monospace;
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background-color: var(--color-dn-bg);
+  color: var(--color-dn-accent);
+}
+
+/* Glow disabled in light mode — bright bg makes glow look wrong */
+body.light .glow {
+  text-shadow: none;
+}
+
+/* CRT scanline overlay */
+.crt::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Subtle glow on text */
+.glow {
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--color-dn-accent) 60%, transparent),
+    0 0 12px color-mix(in srgb, var(--color-dn-accent) 25%, transparent);
+}
+
+/* Blinking cursor effect */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 1px solid var(--color-dn-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--color-dn-accent) 50%, transparent);
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dn-accent) var(--color-dn-panel);
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-dn-panel);
+  border: 1px solid var(--color-dn-border);
+  border-radius: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-dn-accent) 0%, var(--color-dn-accent-dim) 100%);
+  border: 1px solid var(--color-dn-border);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 4px color-mix(in srgb, var(--color-dn-accent) 30%, transparent);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dn-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 6px color-mix(in srgb, var(--color-dn-accent) 50%, transparent);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, var(--color-dn-accent-dim) 0%, var(--color-dn-border) 100%);
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--color-dn-panel);
+  border: 1px solid var(--color-dn-border);
+}
